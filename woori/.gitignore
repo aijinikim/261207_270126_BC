@@ -1,0 +1,17 @@
+# YOLO model weights (auto-downloaded by ultralytics)
+*.pt
+
+# YOLO outputs
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
