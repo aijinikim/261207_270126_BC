@@ -1,13 +1,18 @@
 from ultralytics import solutions
 import cv2
+import os
+from dotenv import load_dotenv
+
+# .env 의 이메일/앱 비밀번호를 환경변수로 불러옴
+load_dotenv()
 
 # 1. 비디오 경로 설정
 cap = cv2.VideoCapture("https://strm2.spatic.go.kr/live/147.stream/playlist.m3u8")
 
 # 2. 이메일 정보 설정
-from_email = "보내는이메일@gmail.com"
-password = "앱 비밀번호 16자리"
-to_email = "받는이메일@gmail.com"
+from_email = os.getenv("ALARM_FROM_EMAIL")
+password = os.getenv("GMAIL_APP_PASSWORD")   # Gmail 앱 비밀번호 16자리
+to_email = os.getenv("ALARM_TO_EMAIL")
 
 # 3. 모델 로드
 google_alarm = solutions.SecurityAlarm(

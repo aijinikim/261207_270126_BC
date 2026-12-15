@@ -24,3 +24,12 @@ dataset/
 # Local only
 261211.txt
 sad2.jpg
+
+# Secrets / large model files
+.env
+.env.*
+weights/
+clip_b32_datacomp.ts
+
+# 다운로드한 샘플 이미지 (COCO 1000장)
+images/
