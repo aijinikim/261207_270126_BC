@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>적금 계산기</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap">
+  <style>
+    /* 값은 tesla-design.md 의 토큰 */
+    :root {
+      --blue-30: #3E6AE1;
+      --blue-20: #3457B1;
+      --grey-10: #171A20;
+      --grey-20: #393C41;
+      --grey-30: #5C5E62;
+      --grey-50: #D0D1D2;
+      --grey-60: #E2E3E3;
+      --grey-70: #F4F4F4;
+      --white: #FFFFFF;
+      --red-20: #ED4E3B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--white);
+      color: var(--grey-20);
+      font: 400 14px/20px 'Noto Sans KR', -apple-system, 'Malgun Gothic', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2 { color: var(--grey-10); font-weight: 500; }
+
+    .header { height: 56px; display: flex; align-items: center; padding: 0 48px; }
+    .header h1 { font-size: 17px; line-height: 24px; }
+
+    /* 화면을 채우는 어두운 면: 결과가 위, 입력이 아래 */
+    .hero {
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 64px 48px 32px;
+      background: var(--grey-10);
+      color: var(--white);
+      text-align: center;
+    }
+    .hero h2 { color: var(--white); font-size: 20px; line-height: 28px; font-weight: 400; }
+    .total {
+      margin: 8px 0;
+      font-size: clamp(36px, 7vw, 72px);
+      line-height: 1.15;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    form {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 200px;
+      gap: 8px 24px;
+      align-items: start;
+      text-align: left;
+    }
+    label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .control { position: relative; }
+    input {
+      width: 100%;
+      height: 40px;
+      padding: 0 56px 0 12px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--grey-10);
+      font: inherit;
+      font-size: 17px;
+      text-align: right;
+    }
+    input[aria-invalid="true"] { border-color: var(--red-20); }
+    .unit { position: absolute; right: 14px; top: 10px; color: var(--grey-30); pointer-events: none; }
+    .error { min-height: 20px; margin-top: 4px; font-size: 12px; color: var(--red-20); }
+
+    button {
+      height: 40px;
+      margin-top: 28px;
+      border: 3px solid transparent;
+      border-radius: 4px;
+      background: var(--blue-30);
+      color: var(--white);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .33s;
+    }
+    button:hover { background: var(--blue-20); }
+
+    .condition { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--grey-50); }
+
+    input:focus-visible { outline: 2px solid var(--blue-30); outline-offset: 2px; }
+    button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+    main { max-width: 1060px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* 결과 요약 */
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+    .summary dd { color: var(--grey-10); font-size: 28px; line-height: 36px; font-weight: 500; overflow-wrap: anywhere; }
+    .summary dt { margin-top: 4px; color: var(--grey-30); }
+    .summary div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+    /* 월별 표 */
+    .schedule { margin-top: 80px; }
+    .schedule h2 { margin-bottom: 24px; font-size: 34px; line-height: 44px; text-align: center; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--grey-60); text-align: right; font-weight: 400; }
+    th:first-child { width: 80px; text-align: left; }
+    thead th { color: var(--grey-30); font-weight: 500; border-bottom-color: var(--grey-50); }
+    tfoot th, tfoot td { background: var(--grey-70); border-bottom: 0; color: var(--grey-10); font-weight: 500; }
+    .note { max-width: 75ch; margin: 24px auto 0; font-size: 12px; color: var(--grey-30); text-align: center; }
+
+    @media (max-width: 899px) {
+      .header { padding: 0 16px; }
+      .hero { min-height: 0; padding: 40px 16px 24px; gap: 32px; }
+      form { grid-template-columns: 1fr; max-width: 480px; }
+      input, button { height: 44px; }
+      .unit { top: 12px; }
+      button { margin-top: 0; }
+      main { padding: 32px 16px 64px; }
+      .summary { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+      .summary dd { font-size: 20px; line-height: 28px; }
+      .schedule { margin-top: 56px; }
+      .schedule h2 { font-size: 28px; line-height: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      table { font-size: 12px; }
+      th, td { padding: 8px 4px; }
+      th:first-child { width: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>적금 계산기</h1>
+  </header>
+
+  <div class="hero">
+    <section aria-live="polite" aria-atomic="true">
+      <h2>만기 수령액</h2>
+      <p class="total"><output id="total"></output></p>
+      <p id="basis"></p>
+    </section>
+
+    <form id="form" novalidate>
+      <div>
+        <label for="monthly">월 납입액</label>
+        <div class="control">
+          <input id="monthly" type="text" inputmode="numeric" autocomplete="off" value="100,000" aria-describedby="monthly-error">
+          <span class="unit">원</span>
+        </div>
+        <p class="error" id="monthly-error" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="months">가입 기간</label>
+        <div class="control">
+          <input id="months" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="months-error">
+          <span class="unit">개월</span>
+        </div>
+        <p class="error" id="months-error" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="rate">연 이자율</label>
+        <div class="control">
+          <input id="rate" type="text" inputmode="decimal" autocomplete="off" value="3.0" aria-describedby="rate-error">
+          <span class="unit">%</span>
+        </div>
+        <p class="error" id="rate-error" aria-live="polite"></p>
+      </div>
+      <button type="submit">계산</button>
+      <p class="condition">단리, 일반과세 15.4%, 매월 초 납입 기준</p>
+    </form>
+  </div>
+
+  <main>
+    <dl class="summary">
+      <div><dt>원금</dt><dd id="principal"></dd></div>
+      <div><dt>세전 이자</dt><dd id="interest"></dd></div>
+      <div><dt>이자과세 (15.4%)</dt><dd id="tax"></dd></div>
+      <div><dt>세후 이자</dt><dd id="net"></dd></div>
+    </dl>
+
+    <section class="schedule">
+      <h2>월별 납입 내역</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">회차</th>
+            <th scope="col">납입액</th>
+            <th scope="col">누적 원금</th>
+            <th scope="col">만기 이자 (세전)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">합계</th>
+            <td id="sum-paid"></td>
+            <td></td>
+            <td id="sum-interest"></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p class="note">만기 이자는 해당 회차 납입액에 만기까지 붙는 이자입니다. 원 미만은 버리므로 실제 지급액과 몇십 원 차이가 날 수 있습니다.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

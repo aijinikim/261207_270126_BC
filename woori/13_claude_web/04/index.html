@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>급여 실수령액 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <form id="form" class="inputs" novalidate>
+      <div class="field wide">
+        <fieldset class="switch">
+          <legend class="sr-only">입력 기준</legend>
+          <label><input type="radio" name="basis" value="annual" checked><span>연봉</span></label>
+          <label><input type="radio" name="basis" value="monthly"><span>월급</span></label>
+        </fieldset>
+        <div class="box">
+          <input id="amount" inputmode="numeric" value="36,000,000" data-money autocomplete="off" aria-label="급여 금액">
+          <span>원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="exempt">월 비과세액 (식대 등)</label>
+        <div class="box">
+          <input id="exempt" inputmode="numeric" value="200,000" data-money autocomplete="off">
+          <span>원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="family">부양가족 (본인 포함)</label>
+        <div class="box">
+          <input id="family" type="number" min="1" max="30" value="1">
+          <span>명</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="children">8~20세 자녀</label>
+        <div class="box">
+          <input id="children" type="number" min="0" max="29" value="0">
+          <span>명</span>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <article class="slip" id="slip">
+      <header class="slip-head">
+        <h1>급여명세서</h1>
+        <fieldset class="switch">
+          <legend class="sr-only">적용 연도</legend>
+          <label><input type="radio" name="year" value="2026" checked><span>2026년</span></label>
+          <label><input type="radio" name="year" value="2027"><span>2027년</span></label>
+        </fieldset>
+      </header>
+
+      <div class="columns">
+        <table>
+          <caption>지급 내역</caption>
+          <tbody>
+            <tr><th scope="row">과세 급여</th><td id="taxable"></td></tr>
+            <tr><th scope="row">비과세</th><td id="exemptOut"></td></tr>
+            <tr class="blank" aria-hidden="true"><th>&nbsp;</th><td></td></tr>
+            <tr class="blank" aria-hidden="true"><th>&nbsp;</th><td></td></tr>
+            <tr class="blank" aria-hidden="true"><th>&nbsp;</th><td></td></tr>
+            <tr class="blank" aria-hidden="true"><th>&nbsp;</th><td></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">지급액 계</th><td id="gross"></td></tr>
+          </tfoot>
+        </table>
+        <table>
+          <caption>공제 내역</caption>
+          <tbody>
+            <tr><th scope="row">국민연금</th><td id="pension"></td></tr>
+            <tr><th scope="row">건강보험</th><td id="health"></td></tr>
+            <tr><th scope="row">장기요양보험</th><td id="care"></td></tr>
+            <tr><th scope="row">고용보험 <small id="planned" hidden>예정 요율</small></th><td id="employment"></td></tr>
+            <tr><th scope="row">소득세</th><td id="tax"></td></tr>
+            <tr><th scope="row">지방소득세</th><td id="localTax"></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">공제액 계</th><td id="total"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="net">
+        <h2>실수령액</h2>
+        <output id="net" form="form" for="amount exempt family children"></output>
+        <p id="diff" aria-live="polite"></p>
+      </div>
+    </article>
+
+    <footer class="notes">
+      <p id="yearNote"></p>
+      <ul>
+        <li>소득세는 소득세법 시행령 별표 2 근로소득 간이세액표(2026년 2월 27일 개정)의 100% 금액입니다. 연말정산 후 실제 부담액은 다를 수 있습니다.</li>
+        <li>연봉은 12로 나누어 계산하며, 퇴직금은 연봉과 별도로 봅니다.</li>
+        <li>건강보험료 상한·하한은 반영하지 않았습니다.</li>
+        <li>회사의 끝자리 처리 방식에 따라 실제 명세서와 몇십 원 다를 수 있습니다.</li>
+      </ul>
+    </footer>
+  </main>
+  <script src="tax-table.js"></script>
+  <script src="calc.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

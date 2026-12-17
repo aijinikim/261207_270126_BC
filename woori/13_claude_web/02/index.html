@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공학용 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc">
+    <header class="top">
+      <h1>공학용 계산기</h1>
+      <button id="mode" class="mode" aria-label="각도 단위 전환">DEG</button>
+    </header>
+    <div class="screen">
+      <div id="expression" class="expression"></div>
+      <output id="result" class="result">0</output>
+    </div>
+    <div class="keys">
+      <button class="fn" data-key="sin">sin</button>
+      <button class="fn" data-key="cos">cos</button>
+      <button class="fn" data-key="tan">tan</button>
+      <button class="fn" data-key="log">log</button>
+      <button class="fn" data-key="ln">ln</button>
+
+      <button class="fn" data-key="sq">x²</button>
+      <button class="fn" data-key="^">xʸ</button>
+      <button class="fn" data-key="√">√</button>
+      <button class="fn" data-key="π">π</button>
+      <button class="fn" data-key="e">e</button>
+
+      <button class="fn" data-key="(">(</button>
+      <button class="fn" data-key=")">)</button>
+      <button class="fn" data-key="%">%</button>
+      <button class="clear" data-key="C">C</button>
+      <button class="clear" data-key="back" aria-label="지우기">⌫</button>
+
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <button class="op" data-key="/">÷</button>
+      <button class="op" data-key="*">×</button>
+
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button class="op" data-key="+">+</button>
+      <button class="op" data-key="-">−</button>
+
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button class="eq" data-key="=">=</button>
+
+      <button data-key="0">0</button>
+      <button data-key=".">.</button>
+      <button data-key="neg" aria-label="부호 바꾸기">(−)</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>복리 투자 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>복리 투자 계산기</h1>
+    <p>초기 투자금과 월 적립금이 시간이 지나며 얼마가 되는지 확인해 보세요.</p>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="card inputs" novalidate>
+      <label for="initial">초기 투자금</label>
+      <div class="field">
+        <input id="initial" inputmode="numeric" value="10,000,000" data-money autocomplete="off">
+        <span>원</span>
+      </div>
+
+      <label for="monthly">월 적립금</label>
+      <div class="field">
+        <input id="monthly" inputmode="numeric" value="500,000" data-money autocomplete="off">
+        <span>원</span>
+      </div>
+
+      <label for="rate">연 수익률</label>
+      <div class="field">
+        <input id="rate" type="number" min="0" max="30" step="0.1" value="7">
+        <span>%</span>
+      </div>
+
+      <label for="years">투자 기간</label>
+      <div class="field">
+        <input id="years" type="number" min="1" max="50" step="1" value="10">
+        <span>년</span>
+      </div>
+
+      <label for="tax">과세 방식</label>
+      <div class="field">
+        <select id="tax">
+          <option value="0.154">일반과세 (15.4%)</option>
+          <option value="0">비과세</option>
+        </select>
+      </div>
+
+      <label for="inflation">물가상승률 <small>0이면 반영 안 함</small></label>
+      <div class="field">
+        <input id="inflation" type="number" min="0" max="30" step="0.1" value="0">
+        <span>%</span>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="note">월복리, 매월 말 납입 기준입니다. 세금은 해당 시점에 전액 인출한다고 가정해 수익에만 적용합니다.</p>
+    </form>
+
+    <section id="results" class="results" aria-label="계산 결과">
+      <div class="summary">
+        <div class="card stat main-stat">
+          <span>세후 최종 금액</span>
+          <strong id="sumNet"></strong>
+        </div>
+        <div class="card stat">
+          <span>총 원금</span>
+          <strong id="sumPrincipal"></strong>
+        </div>
+        <div class="card stat">
+          <span>세전 수익</span>
+          <strong id="sumProfit"></strong>
+        </div>
+        <div class="card stat">
+          <span>세금</span>
+          <strong id="sumTax"></strong>
+        </div>
+        <div class="card stat" id="realCard" hidden>
+          <span>실질 가치 (현재 화폐 기준)</span>
+          <strong id="sumReal"></strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>연도별 자산 증가</h2>
+          <ul class="legend">
+            <li><i class="swatch principal"></i>원금</li>
+            <li><i class="swatch gain"></i>세후 수익</li>
+          </ul>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" role="img" aria-label="연도별 원금과 세후 수익 누적 막대 그래프"></svg>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>연도별 상세</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>연차</th>
+                <th>누적 원금</th>
+                <th>수익</th>
+                <th>세전 자산</th>
+                <th>세후 자산</th>
+                <th>실질 가치</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* 색 값은 design.md 의 web- 토큰 */
+:root {
+  --web-white: oklch(1 0 0);
+  --web-area2: oklch(0.973 0 0);
+  --web-wrap-menu: oklch(0.874 0.163 91);
+  --web-wrap-menu-text: oklch(0.303 0.028 55);
+  --web-headline: oklch(0.871 0.176 92);
+  --web-btn-com-c1: oklch(0.889 0.183 96);
+  --web-btn-com-c1-line: oklch(0.825 0.171 80);
+  --web-gray-222: oklch(0.252 0 0);
+  --web-gray-5a: oklch(0.468 0 0);
+  --web-brown-4e: oklch(0.402 0.016 71);
+  --web-nav-aside-link: oklch(0.463 0.021 81);
+  --web-card-line: oklch(0.898 0 0);
+  --web-input-line: oklch(0.867 0 0);
+  --web-ttype01-line: oklch(0.923 0.001 17);
+  --error: oklch(0.52 0.19 30);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--web-white);
+  color: var(--web-gray-222);
+  font: 14px/21px 'Malgun Gothic', '맑은 고딕', Dotum, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; }
+
+.band { background: var(--web-wrap-menu); color: var(--web-wrap-menu-text); }
+.band h1 { font-size: 24px; line-height: 50px; letter-spacing: -1px; }
+
+main.wrap { padding-top: 32px; padding-bottom: 56px; }
+
+h2 { font-size: 18px; line-height: 27px; letter-spacing: -0.5px; }
+
+.calc {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* 입력 */
+form { border: 1px solid var(--web-card-line); padding: 24px; }
+
+.field label { display: block; font-weight: 700; margin-bottom: 5px; }
+.control { display: flex; align-items: center; gap: 8px; }
+.unit { width: 32px; color: var(--web-brown-4e); }
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--web-input-line);
+  border-radius: 0;
+  background: var(--web-white);
+  color: var(--web-gray-222);
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+}
+input[aria-invalid="true"] { border-color: var(--error); }
+
+.error { min-height: 20px; margin-bottom: 4px; font-size: 12px; line-height: 20px; color: var(--error); }
+
+.condition {
+  padding: 10px;
+  margin-bottom: 15px;
+  background: var(--web-area2);
+  color: var(--web-brown-4e);
+  font-size: 12px;
+}
+
+button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-bottom: 1px solid var(--web-btn-com-c1-line);
+  border-radius: 0;
+  background: var(--web-btn-com-c1);
+  color: var(--web-gray-222);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: var(--web-headline); }
+
+input:focus-visible,
+button:focus-visible { outline: 2px solid var(--web-gray-222); outline-offset: 1px; }
+
+/* 결과 */
+.headline { background: var(--web-headline); padding: 24px 30px; }
+.total { font-size: 32px; line-height: 38px; font-weight: 700; margin: 10px 0 5px; overflow-wrap: anywhere; }
+.basis { color: var(--web-wrap-menu-text); }
+
+.summary { border: 1px solid var(--web-card-line); border-top: 0; padding: 8px 30px; }
+.summary div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--web-ttype01-line);
+}
+.summary div:last-child { border-bottom: 0; }
+.summary dt { color: var(--web-nav-aside-link); }
+.summary dd { font-size: 16px; font-weight: 700; }
+
+/* 월별 표 */
+.schedule { margin-top: 40px; }
+.schedule h2 { margin-bottom: 10px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 20px; }
+th, td {
+  border: 1px solid var(--web-ttype01-line);
+  padding: 5px 15px;
+  text-align: right;
+  font-weight: 400;
+}
+th:first-child { width: 80px; text-align: center; }
+thead th { background: var(--web-area2); text-align: center; }
+tfoot th, tfoot td { background: var(--web-area2); font-weight: 700; }
+
+.note { margin-top: 10px; font-size: 12px; line-height: 20px; color: var(--web-gray-5a); }
+
+@media (max-width: 1019px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .calc { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  form, .headline { padding: 20px 16px; }
+  .summary { padding: 8px 16px; }
+  table { font-size: 12px; }
+  th, td { padding: 5px 6px; }
+  th:first-child { width: 44px; }
+}
